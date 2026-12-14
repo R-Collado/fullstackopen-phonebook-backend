@@ -1,0 +1,21 @@
+{
+    "name": "part3_agency-backend",
+    "version": "1.0.0",
+    "description": "",
+    "license": "ISC",
+    "author": "Roger Collado",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "nodemon index.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14"
+    },
+    "dependencies": {
+        "express": "^5.3.0",
+        "morgan": "^1.12.1"
+    }
+}

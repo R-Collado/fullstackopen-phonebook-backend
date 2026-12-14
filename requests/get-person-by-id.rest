@@ -1,0 +1,6 @@
+// working request
+GET http://localhost:3001/api/persons/3
+
+###
+// not working request, can't find id
+GET http://localhost:3001/api/persons/1000
