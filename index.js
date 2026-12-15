@@ -94,7 +94,8 @@ app.post('/api/persons/', (request, response) => {
 
     const newPerson = { ...body, id: generateId() };
     persons = persons.concat(newPerson);
-    response.status(200).end();
+    console.log(response.data);
+    return response.send(newPerson);
 });
 
 app.delete('/api/persons/:id', (request, response) => {
