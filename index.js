@@ -1,5 +1,7 @@
 const express = require('express');
 const morgan = require('morgan');
+const cors = require('cors');
+
 const app = express();
 
 morgan.token('body-params', (req, res) => {
@@ -10,8 +12,9 @@ morgan.token('body-params', (req, res) => {
     return body;
 });
 
-const PORT = 3001;
 app.use(express.json());
+app.use(express.static('dist'));
+app.use(cors());
 app.use(morgan(':method :status :body-params '));
 
 const generateId = () => {
@@ -104,6 +107,8 @@ app.delete('/api/persons/:id', (request, response) => {
 const unknownEndpoint = (request, response) => {
     response.status(404).send({ error: 'unknown endpoint' });
 };
+
+const PORT = process.env.PORT || 3001;
 
 app.use(unknownEndpoint);
 app.listen(PORT);

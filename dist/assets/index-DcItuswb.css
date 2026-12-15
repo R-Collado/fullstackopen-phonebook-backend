@@ -1,0 +1,1 @@
+.toast-notification{text-align:left;color:#fff;border-radius:5px;padding:1rem 2rem;position:fixed;bottom:1rem;right:1rem}.toast-notification .type{text-transform:uppercase;font-weight:700;line-height:0}.toast-notification .message{line-height:0}.toast-notification.error{background-color:#e85656}.toast-notification.success{background-color:#4aa64a}
