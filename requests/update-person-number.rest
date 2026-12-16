@@ -1,0 +1,8 @@
+PUT http://localhost:3001/api/persons/6b2257db9745eb5dfcd2c1b8
+content-type: application/json
+
+
+{
+    "name": "Test person",
+    "number": "33-77-777888"
+}
