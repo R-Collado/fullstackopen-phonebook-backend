@@ -60,14 +60,12 @@ app.get('/info', (request, response) => {
     response.send('Phonebook has info for 4 <br/> ' + dateNow.toUTCString());
 });
 
-app.get('/api/persons/:id', (request, response) => {
-    const desiredPerson = persons.find(
-        (person) => person.id === request.params.id
-    );
-
-    if (!desiredPerson) response.status(404).send();
-
-    response.send(desiredPerson);
+app.get('/api/persons/:id', (request, response, next) => {
+    Person.findById(request.params.id)
+        .then((person) => {
+            response.json(person);
+        })
+        .catch((error) => next(error));
 });
 
 app.post('/api/persons/', (request, response) => {
